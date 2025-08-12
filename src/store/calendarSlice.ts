@@ -34,7 +34,7 @@ const calendarSlice = createSlice({
       state.selectedDate = key;
       const hasData =
         !!state.dataByDate[key] && state.dataByDate[key].length > 0;
-      state.modalOpen = hasData;
+      state.modalOpen = true;
       state.message = hasData ? null : "No data found for the selected date.";
     },
     setCalendarView: (
