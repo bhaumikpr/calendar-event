@@ -17,12 +17,13 @@ import {
 } from "../store/calendarSlice";
 
 import "react-big-calendar/lib/css/react-big-calendar.css";
+import { EventModal } from "./EventModal";
 
 const localizer = dayjsLocalizer(dayjs);
 
 export function CalendarView() {
   const dispatch = useAppDispatch();
-  const { events, dataByDate, calendarView } = useAppSelector(
+  const { events, calendarView } = useAppSelector(
     (state) => state.calendar
   );
 
@@ -81,8 +82,9 @@ export function CalendarView() {
         onSelectEvent={handleSelectEvent}
         eventPropGetter={eventStyleGetter}
         style={{ height: "600px" }}
-        className="custom-calendar"
+        className="rbc-theme"
       />
+      <EventModal/>
     </div>
   );
 }

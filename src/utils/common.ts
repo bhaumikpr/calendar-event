@@ -1,5 +1,5 @@
 import { dummyData } from "../data/sampleData";
-import { type Generated } from "../type";
+import { type DataPoint, type Generated } from "../type";
 
 function parseDDMMYYYY(key: string): Date | null {
   const m = key.match(/^(\d{2})-(\d{2})-(\d{4})$/);
@@ -38,4 +38,14 @@ export function dateKey(d: Date): string {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const y = d.getFullYear();
   return `${day}-${m}-${y}`; 
+}
+
+export function formatForChartJs(dayData: Generated['dataByDate'][string]): DataPoint[] {
+  const colors = ['#4ade80', '#60a5fa', '#fbbf24', '#f87171'];
+
+  return dayData.map((item, index) => ({
+    label: item.category,
+    value: item.value,
+    color: colors[index % colors.length] // cycle colors if more than 4
+  }));
 }
