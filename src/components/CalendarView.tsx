@@ -13,6 +13,7 @@ import { dateKey } from "../utils/common";
 import {
   selectDate,
   setCalendarView,
+  setCurrentDate,
   type CalendarEvent,
 } from "../store/calendarSlice";
 
@@ -23,7 +24,7 @@ const localizer = dayjsLocalizer(dayjs);
 
 export function CalendarView() {
   const dispatch = useAppDispatch();
-  const { events, calendarView } = useAppSelector(
+  const { events, calendarView, currentDate } = useAppSelector(
     (state) => state.calendar
   );
 
@@ -64,6 +65,13 @@ export function CalendarView() {
     };
   }, []);
 
+   const handleNavigate = useCallback(
+    (newDate: Date) => {
+      dispatch(setCurrentDate(newDate));
+    },
+    [dispatch]
+  );
+
   return (
     <div className="calendar-wrap">
       <Calendar
@@ -73,6 +81,8 @@ export function CalendarView() {
         endAccessor="end"
         views={[Views.MONTH, Views.WEEK, Views.DAY]}
         defaultView={Views.MONTH}
+        date={currentDate}
+        onNavigate={handleNavigate}
         view={calendarView}
         onView={handleViewChange}
         selectable

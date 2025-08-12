@@ -12,6 +12,7 @@ interface CalendarState {
   calendarView: "month" | "week" | "day";
   modalOpen: boolean;
   message: string | null;
+  currentDate: Date;
 }
 
 const sample = generateSample();
@@ -23,6 +24,7 @@ const initialState: CalendarState = {
   calendarView: "month",
   modalOpen: false,
   message: null,
+  currentDate: new Date(),
 };
 
 const calendarSlice = createSlice({
@@ -49,9 +51,17 @@ const calendarSlice = createSlice({
     setMessage(state, action: PayloadAction<string | null>) {
       state.message = action.payload;
     },
+    setCurrentDate(state, action: PayloadAction<Date>) {
+      state.currentDate = action.payload;
+    },
   },
 });
 
-export const { selectDate, setCalendarView, closeModal, setMessage } =
-  calendarSlice.actions;
+export const {
+  selectDate,
+  setCalendarView,
+  closeModal,
+  setMessage,
+  setCurrentDate,
+} = calendarSlice.actions;
 export default calendarSlice.reducer;
